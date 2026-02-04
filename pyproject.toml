@@ -1,0 +1,114 @@
+[tool.poetry]
+name = "backend-academy-2025-python-template-hw5"
+version = "0.1.0"
+description = ""
+package-mode = false
+authors = ["n.beskodarov <n.beskodarov@tinkoff.ru>", "g.tarasov <g.tarasov@tbank.ru>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pytest-benchmark = "^5.2.3"
+
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.8.0"
+isort = "^5.13.2"
+ruff = "^0.6.1"
+pytest = "*"
+pytest-cov = "*"
+pytest-deadfixtures = "*"
+pytest-mock = "*"
+pytest-repeat = "*"
+pytest-asyncio = "*"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+exclude = ["/venv"]
+
+[tool.ruff]
+line-length = 88
+indent-width = 4
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "S105",
+    "S101",
+    "PLW0603",
+    "PTH107",
+    "PTH118",
+    "PTH110",
+    "PTH108",
+    "PTH103",
+    "PTH120",
+    "PTH123",
+    "B904",
+    "TRY300",
+    "BLE001",
+    "PLR0911",
+    "PLR2004",
+    "DTZ005",
+    "DTZ011",
+    "ANN401",
+    "S110",
+    "C901",
+    "PLR0912",
+    "PLR0915",
+    "SIM102",
+    "E722",
+    "S112",
+    "E721",
+    "PT011",
+    "A005", # Checks for modules that use the same names as Python standard-library modules.
+    "B008", # Checks for function calls in default function arguments.
+    "COM812", # Checks for the absence of trailing commas.
+    "D100", # Checks for undocumented public module definitions.
+    "D104", # Checks for undocumented public package definitions.
+    "D105", # Checks for undocumented magic method definitions.
+    "D107", # Checks for public __init__ method definitions that are missing docstrings.
+    "D203", # Checks for docstrings on class definitions that are not preceded by a blank line.
+    "D213", # Checks for docstring summary lines that are not positioned on the second physical line of the docstring.
+    "G004", # Checks for uses of f-strings to format logging messages.
+    "ISC001", # Checks for implicitly concatenated strings on a single line.
+    "RUF001", # Checks for ambiguous Unicode characters in strings.
+    "RUF002", # Checks for ambiguous Unicode characters in docstrings.
+    "RUF003", # Checks for ambiguous Unicode characters in comments.
+    "T201", # Print statements
+    "S311" # Random choice allowed
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = [
+    "F401", # Checks for unused imports.
+]
+"tests/**.py" = [
+    "S101", # Checks for uses of the assert keyword.
+    "SLF001", # Checks for accesses on "private" class members.
+    "FBT001", # Checks for the use of boolean positional arguments in function definitions, as determined by the presence of a bool type hint.
+]
+"functional_tests/**.py" = [
+    "S101", # Checks for uses of the assert keyword.
+]
+"migrations/**.py" = [
+    "D103", # Checks for undocumented public function definitions.
+]
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false
+
+[tool.ruff.lint.pylint]
+max-args = 7
+
+[tool.pytest.ini_options]
+python_files = "test_*.py"
+pythonpath = ["src"]
+addopts = "--benchmark-only --benchmark-json=benchmark_results.json --benchmark-columns=min,max,mean --benchmark-time-unit=us --benchmark-sort=name -q"
+

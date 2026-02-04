@@ -1,0 +1,24 @@
+========================================================================
+BENCHMARK RESULTS - METHOD CALL PERFORMANCE COMPARISON
+========================================================================
+
+Test Case                           Minimum (µs)   Maximum (µs)   Average (µs)
+------------------------------------------------------------------------------
+1. Direct method call               0.2100         1889.3350      0.2795
+2. Async method call                996.8000       2316.5000      1172.9008
+3. Search in list by ID             21.5000        840.0000       25.7135
+4. Read from JSON file              286.6000       1499.8000      353.2354
+------------------------------------------------------------------------------
+5. Direct attribute access          0.1607         54.7964        0.1793
+6. Search in dictionary by ID       0.3425         22.6175        0.3774
+------------------------------------------------------------------------------
+
+Legend:
+µs = microseconds (10^-6 seconds)
+Tests 1-4 correspond to requirements specification
+Tests 5-6 are additional performance comparisons
+
+Key Findings:
+- Direct attribute access is the fastest operation
+- File I/O and async overhead are the most expensive operations
+- Dictionary lookup (O(1)) is ~70x faster than list search (O(n))
